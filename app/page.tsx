@@ -1,65 +1,186 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="site-shell">
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link href="/" className="brand-wrap" aria-label="Lexio Home">
+            <div className="brand-logo-frame">
+              <img
+                src="/lexio-logo.png"
+                alt="Lexio logo"
+                className="brand-logo-image"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                  if (fallback) fallback.style.display = "flex";
+                }}
+              />
+              <div className="brand-logo-fallback">L</div>
+            </div>
+            <span className="brand-name">Lexio</span>
+          </Link>
+
+          <nav className="nav">
+            <Link href="/">Home</Link>
+            <Link href="/work">Work</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/investment">Investment</Link>
+            <Link href="/contact" className="nav-cta">
+              Contact
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="hero-bg" />
+        <div className="container">
+          <div className="hero-brand reveal reveal-1">
+            <div className="hero-logo-frame">
+              <img
+                src="/lexio-logo.png"
+                alt="Lexio logo"
+                className="hero-logo-image"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                  if (fallback) fallback.style.display = "flex";
+                }}
+              />
+              <div className="hero-logo-fallback">L</div>
+            </div>
+
+            <div className="hero-brand-copy">
+              <div className="hero-wordmark">LEXIO</div>
+              <p className="hero-brand-line">ESTD 2026</p>
+            </div>
+          </div>
+
+          <p className="eyebrow reveal reveal-2">
+            SHOPIFY / API / E-COMMERCE GROWTH SYSTEMS
           </p>
+
+          <h1 className="hero-title reveal reveal-3">
+            Premium storefronts and scalable systems for businesses ready to
+            grow.
+          </h1>
+
+          <p className="hero-text reveal reveal-4">
+            Lexio builds Shopify stores, custom integrations, and
+            revenue-focused commerce systems for business owners who want more
+            than a website. The goal is simple: stronger presentation, smoother
+            operations, and measurable business growth.
+          </p>
+
+          <div className="hero-actions reveal reveal-5">
+            <Link href="/contact" className="btn btn-primary">
+              Book a Private Consultation
+            </Link>
+            <Link href="/work" className="btn btn-secondary">
+              View Work
+            </Link>
+          </div>
+
+          <div className="hero-note reveal reveal-5">
+            Selective engagements for founders and small businesses that care
+            about conversion, positioning, and long-term value.
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+      </section>
+
+      <section className="section section-tight">
+        <div className="container strip">
+          <span>Shopify Development</span>
+          <span>Custom API Integrations</span>
+          <span>Rakuten / Mercari Optimization</span>
+          <span>Conversion & Operational Improvement</span>
+        </div>
+      </section>
+
+      <section className="section stats-section" id="results">
+        <div className="container">
+          <p className="section-label">SELECTED RESULTS</p>
+          <h2 className="section-title narrow">
+            Built with commercial outcomes in mind.
+          </h2>
+
+          <div className="stats-grid">
+            <article className="stat-card lift-card">
+              <div className="stat-number">50%</div>
+              <h3>Sales Growth</h3>
+              <p>
+                Achieved through an e-commerce build designed to improve
+                clarity, trust, and purchase flow.
+              </p>
+            </article>
+
+            <article className="stat-card lift-card">
+              <div className="stat-number">200%</div>
+              <h3>Increase in Orders</h3>
+              <p>
+                Generated for a cleaning business after improving the site
+                structure, offer presentation, and conversion path.
+              </p>
+            </article>
+
+            <article className="stat-card lift-card">
+              <div className="stat-number">ROI</div>
+              <h3>Revenue-Focused Execution</h3>
+              <p>
+                Every build is approached as a commercial asset — not just a
+                design project.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="about">
+        <div className="container two-col">
+          <div>
+            <p className="section-label">ABOUT</p>
+            <h2 className="section-title">
+              Lexio is not a high-volume agency. It is a focused partner for
+              business growth.
+            </h2>
+          </div>
+          <div>
+            <p className="section-text">
+              Lexio works with small businesses and growing brands that need
+              more than a visually attractive site. They need better structure,
+              better systems, and a stronger foundation for revenue.
+            </p>
+            <p className="section-text">
+              The work combines design, development, and commerce thinking —
+              helping clients improve how their business looks, how it operates,
+              and how it converts.
+            </p>
+            <p className="section-text muted">
+              Independent by structure. Strategic by standard.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section cta-section" id="contact">
+        <div className="container cta-box">
+          <p className="section-label">CONTACT</p>
+          <h2 className="section-title narrow">
+            If your business needs a stronger digital foundation, let’s talk.
+          </h2>
+          <p className="section-text narrow">
+            Share a brief overview of your business, what you sell, and what you
+            want to improve.
+          </p>
+          <a href="mailto:lexio7jlpt@gmail.com" className="btn btn-primary">
+            Request a Consultation
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
